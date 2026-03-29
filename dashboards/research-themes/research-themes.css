@@ -1,0 +1,517 @@
+/* Research Theme Deep-Dive Dashboard Styles */
+
+/* Theme Category Filters */
+.theme-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.theme-search {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.search-result-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+}
+
+.search-result-item:hover {
+    background: #f8f9fa;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-meta {
+    color: #666;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* Quality Range Sliders */
+.quality-range, .pub-count-range {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e1e5e9;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #0066cc;
+    cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #0066cc;
+    cursor: pointer;
+    border: none;
+}
+
+.range-display {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    padding: 4px 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+/* Hub Checkboxes */
+.hub-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Stats Container Enhancements */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: #0066cc;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0066cc, #004499);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Chart Containers */
+.chart-container {
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.chart-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e1e5e9;
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    background: #f8f9fa;
+}
+
+.chart-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.chart-content {
+    padding: 20px;
+}
+
+.chart-plot {
+    width: 100%;
+    height: 400px;
+    min-height: 400px;
+}
+
+/* Network Chart Specific */
+#ecosystemNetworkChart {
+    height: 500px;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    background: #fafbfc;
+}
+
+.network-node {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.network-node:hover {
+    stroke-width: 3px;
+}
+
+.network-link {
+    stroke: #999;
+    stroke-opacity: 0.6;
+    transition: all 0.2s ease;
+}
+
+.network-link.highlighted {
+    stroke: #0066cc;
+    stroke-opacity: 0.8;
+    stroke-width: 2px;
+}
+
+.network-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    fill: #333;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Gap Analysis Panel */
+.gap-analysis-panel {
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.gap-analysis-panel h3 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.gap-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.gap-opportunities, .gap-recommendations {
+    padding: 16px;
+    border-radius: 6px;
+    background: #f8f9fa;
+}
+
+.gap-opportunities h4, .gap-recommendations h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.gap-item {
+    padding: 8px 12px;
+    background: white;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    border-left: 3px solid #0066cc;
+}
+
+.gap-item:last-child {
+    margin-bottom: 0;
+}
+
+.gap-item-title {
+    font-weight: 500;
+    color: #1a1a1a;
+    font-size: 13px;
+}
+
+.gap-item-desc {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Chord Diagram Styles */
+.chord-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+}
+
+.chord-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.chord-legend {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    padding: 12px;
+    max-width: 200px;
+    font-size: 11px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Maturity Scatter Plot */
+.maturity-scatter {
+    position: relative;
+}
+
+.quadrant-labels {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.quadrant-label {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #e1e5e9;
+}
+
+.quadrant-label.emerging {
+    top: 10px;
+    left: 10px;
+    color: #28a745;
+}
+
+.quadrant-label.growing {
+    top: 10px;
+    right: 10px;
+    color: #007bff;
+}
+
+.quadrant-label.mature {
+    bottom: 10px;
+    right: 10px;
+    color: #6f42c1;
+}
+
+.quadrant-label.declining {
+    bottom: 10px;
+    left: 10px;
+    color: #dc3545;
+}
+
+/* Quality Violin Plot */
+.quality-violin {
+    height: 450px;
+}
+
+.quality-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.quality-sort-select {
+    padding: 6px 10px;
+    border: 1px solid #e1e5e9;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .gap-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-plot {
+        height: 350px;
+    }
+    
+    #ecosystemNetworkChart {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .chart-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
+    .chart-controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .chart-plot {
+        height: 300px;
+    }
+    
+    #ecosystemNetworkChart {
+        height: 350px;
+    }
+}
+
+/* Loading States */
+.chart-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    color: #666;
+    font-size: 14px;
+}
+
+.chart-loading i {
+    margin-right: 8px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Theme Badge Styles */
+.theme-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    margin: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-badge.major {
+    background: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #bbdefb;
+}
+
+.theme-badge.medium {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: 1px solid #e1bee7;
+}
+
+.theme-badge.minor {
+    background: #fff3e0;
+    color: #ef6c00;
+    border: 1px solid #ffcc02;
+}
+
+.theme-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-badge.selected {
+    background: #0066cc;
+    color: white;
+    border-color: #0066cc;
+}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publication & Journal Analysis - Water Alliance Dashboard</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.8.0/umd/Recharts.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Dashboard Styles -->
+    <link rel="stylesheet" href="../../assets/css/shared-dashboard.css">
+    <link rel="stylesheet" href="publication-journal.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1><i class="fas fa-water"></i> Water Alliance Research Analytics</h1>
+                <nav class="breadcrumb">
+                    <a href="../../landing_page.html"><i class="fas fa-home"></i> Home</a>
+                    <span class="separator">></span>
+                    <span class="current">Publication Analytics</span>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn btn-secondary" id="helpBtn">
+                    <i class="fas fa-question-circle"></i> Help
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-header">
+                <h3><i class="fas fa-filter"></i> Filters</h3>
+                <button class="btn-clear" id="clearFilters">Clear All</button>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Faculty</label>
+                <select id="facultyFilter" class="filter-select" multiple>
+                    <option value="">All Faculty</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Date Range</label>
+                <div class="date-range">
+                    <input type="date" id="startDate" class="filter-input">
+                    <span>to</span>
+                    <input type="date" id="endDate" class="filter-input">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Research Hub</label>
+                <select id="hubFilter" class="filter-select" multiple>
+                    <option value="">All Hubs</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Subcategory</label>
+                <select id="subcategoryFilter" class="filter-select" multiple>
+                    <option value="">All Subcategories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Journal</label>
+                <select id="journalFilter" class="filter-select" multiple>
+                    <option value="">All Journals</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Relevance Score</label>
+                <div class="range-filter">
+                    <input type="range" id="relevanceRange" min="0" max="10" step="0.1" value="0">
+                    <div class="range-labels">
+                        <span>0</span>
+                        <span id="relevanceValue">0</span>
+                        <span>10</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Statistics Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalPublications">-</div>
+                        <div class="stat-label">Total Publications</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-book"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="uniqueJournals">-</div>
+                        <div class="stat-label">Unique Journals</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="avgArticlesPerJournal">-</div>
+                        <div class="stat-label">Avg Articles/Journal</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="activeFaculty">-</div>
+                        <div class="stat-label">Active Faculty</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="timeRange">-</div>
+                        <div class="stat-label">Time Range</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="mostProductiveJournal">-</div>
+                        <div class="stat-label">Most Productive Journal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worksheet Tabs -->
+            <div class="worksheet-tabs">
+                <button class="worksheet-tab active" data-worksheet="journal-overview">
+                    <i class="fas fa-chart-bar"></i> Journal Overview
+                </button>
+                <button class="worksheet-tab" data-worksheet="faculty-journal">
+                    <i class="fas fa-users"></i> Faculty-Journal Analysis
+                </button>
+                <button class="worksheet-tab" data-worksheet="timeline">
+                    <i class="fas fa-clock"></i> Timeline Analysis
+                </button>
+                <button class="worksheet-tab" data-worksheet="patterns">
+                    <i class="fas fa-project-diagram"></i> Publication Patterns
+                </button>
+            </div>
+
+            <!-- Worksheet Content -->
+            <div class="worksheet-content">
+                <!-- Journal Overview Worksheet -->
+                <div class="worksheet active" id="journal-overview-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Journal Overview</h2>
+                        <p>Publication volume and distribution across journals</p>
+                    </div>
+                    
+                    <div class="journal-overview-container">
+                        <div class="journal-chart-section">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Publication Volume by Journal</h3>
+                                    <p>Top 15 journals by publication count</p>
+                                </div>
+                                <div id="journalVolumeChart" class="chart-content"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="journal-stats-section">
+                            <div class="stats-table-container">
+                                <div class="table-header">
+                                    <h3>Journal Statistics</h3>
+                                </div>
+                                <div class="table-content">
+                                    <table id="journalStatsTable" class="stats-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Journal Name</th>
+                                                <th>Publications</th>
+                                                <th>% of Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="journalStatsBody">
+                                            <!-- Data will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty-Journal Analysis Worksheet -->
+                <div class="worksheet" id="faculty-journal-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Faculty-Journal Analysis</h2>
+                        <p>Faculty publication patterns across journals</p>
+                    </div>
+                    
+                    <div class="faculty-journal-controls">
+                        <div class="control-group">
+                            <label for="facultyMatrixFilter">Focus Faculty:</label>
+                            <select id="facultyMatrixFilter" class="filter-select">
+                                <option value="">All Faculty</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="journalMatrixFilter">Focus Journal:</label>
+                            <select id="journalMatrixFilter" class="filter-select">
+                                <option value="">All Journals</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="minPublications">Min Publications:</label>
+                            <input type="number" id="minPublications" min="1" value="1" class="filter-input">
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-journal-container">
+                        <div class="faculty-journal-matrix-section">
+                            <div class="matrix-container">
+                                <div class="matrix-header">
+                                    <h3>Faculty-Journal Publication Matrix</h3>
+                                    <p>Click cells to view publication details</p>
+                                </div>
+                                <div id="facultyJournalMatrix" class="matrix-content">
+                                    <div class="loading-chart">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        Loading matrix...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faculty-diversity-section">
+                            <div class="diversity-container">
+                                <div class="diversity-header">
+                                    <h3>Faculty Journal Diversity</h3>
+                                    <p>Publications vs. Journal diversity</p>
+                                </div>
+                                <div id="facultyDiversityChart" class="diversity-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="worksheet" id="timeline-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Timeline Analysis</h2>
+                        <p>Publication trends over time</p>
+                    </div>
+                    
+                    <div class="timeline-controls">
+                        <div class="control-group">
+                            <label for="timelineJournalFilter">Select Journals:</label>
+                            <select id="timelineJournalFilter" class="filter-select" multiple>
+                                <!-- Options populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="timelineStartDate">Start Date:</label>
+                            <input type="month" id="timelineStartDate" class="filter-input">
+                        </div>
+                        <div class="control-group">
+                            <label for="timelineEndDate">End Date:</label>
+                            <input type="month" id="timelineEndDate" class="filter-input">
+                        </div>
+                        <div class="control-group">
+                            <button id="resetTimelineFilters" class="btn btn-secondary">Reset Timeline</button>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-container">
+                        <div class="timeline-main-section">
+                            <div class="timeline-chart-container">
+                                <div class="chart-header">
+                                    <h3>Journal Publication Timeline</h3>
+                                    <p>Monthly publication trends for top journals</p>
+                                </div>
+                                <div id="journalTimelineChart" class="timeline-chart-content"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-summary-section">
+                            <div class="yearly-distribution-container">
+                                <div class="chart-header">
+                                    <h3>Yearly Distribution</h3>
+                                    <p>Total publications per year</p>
+                                </div>
+                                <div id="yearlyDistributionChart" class="yearly-chart-content"></div>
+                            </div>
+                            
+                            <div class="timeline-stats-container">
+                                <div class="stats-header">
+                                    <h3>Timeline Statistics</h3>
+                                </div>
+                                <div class="timeline-stats-content">
+                                    <div class="timeline-stat-item">
+                                        <span class="stat-label">Peak Month:</span>
+                                        <span class="stat-value" id="peakMonth">-</span>
+                                    </div>
+                                    <div class="timeline-stat-item">
+                                        <span class="stat-label">Most Active Journal:</span>
+                                        <span class="stat-value" id="mostActiveJournal">-</span>
+                                    </div>
+                                    <div class="timeline-stat-item">
+                                        <span class="stat-label">Growth Trend:</span>
+                                        <span class="stat-value" id="growthTrend">-</span>
+                                    </div>
+                                    <div class="timeline-stat-item">
+                                        <span class="stat-label">Avg per Month:</span>
+                                        <span class="stat-value" id="avgPerMonth">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="worksheet" id="patterns-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Publication Patterns</h2>
+                        <p>Advanced publication pattern analysis</p>
+                    </div>
+                    
+                    <!-- Pattern Analysis Controls -->
+                    <div class="pattern-controls">
+                        <div class="control-group">
+                            <label for="patternJournalFilter">Filter Journals:</label>
+                            <select id="patternJournalFilter" multiple class="filter-select">
+                                <!-- Options populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="minJournalPublications">Min Publications:</label>
+                            <input type="number" id="minJournalPublications" value="2" min="1" class="filter-input">
+                        </div>
+                        <div class="control-group">
+                            <label for="patternViewMode">View Mode:</label>
+                            <select id="patternViewMode" class="filter-select">
+                                <option value="scatter">Scatter Plot</option>
+                                <option value="quadrant">Quadrant Analysis</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <button id="resetPatternFilters" class="btn btn-secondary">Reset Patterns</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pattern-container">
+                        <div class="pattern-main-section">
+                            <div class="pattern-chart-container">
+                                <div class="chart-header">
+                                    <h3>Journal Analysis Scatter Plot</h3>
+                                    <p>Publication frequency vs Faculty diversity</p>
+                                </div>
+                                <div id="journalPatternChart" class="pattern-chart-content"></div>
+                                
+                                <!-- Quadrant Labels (shown in quadrant mode) -->
+                                <div id="quadrantLabels" class="quadrant-labels" style="display: none;">
+                                    <div class="quadrant-label top-right">Broad Appeal Journals</div>
+                                    <div class="quadrant-label top-left">Emerging Venues</div>
+                                    <div class="quadrant-label bottom-right">Specialist Journals</div>
+                                    <div class="quadrant-label bottom-left">Niche Publications</div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-category-container">
+                                <div class="chart-header">
+                                    <h3>Journal Categories</h3>
+                                    <p>Distribution by publication patterns</p>
+                                </div>
+                                <div id="journalCategoryChart" class="category-chart-content"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="pattern-insights-section">
+                            <div class="insights-container">
+                                <div class="insights-header">
+                                    <h3>Pattern Insights</h3>
+                                </div>
+                                <div class="insights-content">
+                                    <div class="insight-group">
+                                        <h4>Top Collaboration Journals</h4>
+                                        <div id="topCollaborationJournals" class="insight-list">
+                                            <!-- Populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="insight-group">
+                                        <h4>Faculty Specialists</h4>
+                                        <div id="facultySpecialists" class="insight-list">
+                                            <!-- Populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="insight-group">
+                                        <h4>Emerging Opportunities</h4>
+                                        <div id="emergingOpportunities" class="insight-list">
+                                            <!-- Populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-stats-container">
+                                <div class="stats-header">
+                                    <h3>Pattern Statistics</h3>
+                                </div>
+                                <div class="pattern-stats-content">
+                                    <div class="pattern-stat-item">
+                                        <span class="stat-label">Total Journals:</span>
+                                        <span class="stat-value" id="totalJournalsPattern">-</span>
+                                    </div>
+                                    <div class="pattern-stat-item">
+                                        <span class="stat-label">Broad Appeal:</span>
+                                        <span class="stat-value" id="broadAppealCount">-</span>
+                                    </div>
+                                    <div class="pattern-stat-item">
+                                        <span class="stat-label">Specialist:</span>
+                                        <span class="stat-value" id="specialistCount">-</span>
+                                    </div>
+                                    <div class="pattern-stat-item">
+                                        <span class="stat-label">Emerging:</span>
+                                        <span class="stat-value" id="emergingCount">-</span>
+                                    </div>
+                                    <div class="pattern-stat-item">
+                                        <span class="stat-label">Niche:</span>
+                                        <span class="stat-value" id="nicheCount">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading publication data...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="publication-journal.js"></script>
+</body>
+</html>

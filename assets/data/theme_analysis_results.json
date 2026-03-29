@@ -1,0 +1,1388 @@
+{
+  "theme_distribution": {
+    "major_themes": {
+      "Water Quality": 199,
+      "Public Health": 175,
+      "Contaminants": 171,
+      "Climate Change": 118,
+      "Water Management": 110,
+      "Aquatic Ecosystems": 89,
+      "Sustainability": 78,
+      "Agricultural Water": 64,
+      "Nutrients": 62,
+      "Hydrology": 59,
+      "Modeling & Simulation": 54,
+      "Agricultural Innovation": 53,
+      "Water Policy": 50
+    },
+    "medium_themes": {
+      "Environmental Impact": 45,
+      "Community Engagement": 42,
+      "Land Use": 40,
+      "Food Safety": 38,
+      "Food Security": 37,
+      "Rivers and Streams": 37,
+      "Governance & Decision-Making": 36,
+      "Monitoring & Sensing": 36,
+      "Environmental Justice & Equity": 32,
+      "Fish and Wildlife": 30,
+      "Water-Energy Nexus": 24,
+      "Watershed Management": 22,
+      "Carbon Cycling & Greenhouse Gases": 20
+    },
+    "minor_themes": {
+      "Water Infrastructure": 19,
+      "Remote Sensing": 19,
+      "Great Lakes": 19,
+      "Invasive Species": 18,
+      "Sediment": 18,
+      "Water Conservation": 17,
+      "Drought": 16,
+      "Water Economics": 16,
+      "Education (Water, Environmental, STEM, etc.)": 16,
+      "Water Security": 15,
+      "Urbanization & Smart Cities": 14,
+      "Wetlands": 11,
+      "Data Science, Informatics, & New Methods": 11,
+      "Renewable Energy": 11,
+      "Groundwater": 10,
+      "Human Wellbeing": 9,
+      "Water Access": 9,
+      "Urban Ecosystem Services": 8,
+      "Zoonotic Disease": 7,
+      "Interdisciplinary Integration": 6,
+      "Rural Development": 6,
+      "Artificial Intelligence/Machine Learning": 6,
+      "Flooding": 6,
+      "Urban Land Use/Land Cover (LULC)": 5,
+      "Transdisciplinary Methods": 4,
+      "Water/Earth Technology": 4,
+      "Recreation, Tourism, & Valuation": 4,
+      "Hydropower & Energy Infrastructure": 4,
+      "Social & Behavioral Sciences": 4,
+      "Rangelands & Pasture": 3,
+      "Energy Transitions": 2,
+      "Green/Blue Infrastructure": 2
+    }
+  },
+  "cooccurrence_network": {
+    "top_themes": [
+      "Water Quality",
+      "Public Health",
+      "Contaminants",
+      "Climate Change",
+      "Water Management",
+      "Aquatic Ecosystems",
+      "Sustainability",
+      "Agricultural Water",
+      "Nutrients",
+      "Hydrology",
+      "Modeling & Simulation",
+      "Agricultural Innovation",
+      "Water Policy"
+    ],
+    "connections": [
+      {
+        "source": "Contaminants",
+        "target": "Water Quality",
+        "weight": 117
+      },
+      {
+        "source": "Contaminants",
+        "target": "Public Health",
+        "weight": 108
+      },
+      {
+        "source": "Public Health",
+        "target": "Water Quality",
+        "weight": 95
+      },
+      {
+        "source": "Climate Change",
+        "target": "Water Management",
+        "weight": 41
+      },
+      {
+        "source": "Water Management",
+        "target": "Water Quality",
+        "weight": 35
+      },
+      {
+        "source": "Climate Change",
+        "target": "Sustainability",
+        "weight": 33
+      },
+      {
+        "source": "Aquatic Ecosystems",
+        "target": "Climate Change",
+        "weight": 32
+      },
+      {
+        "source": "Climate Change",
+        "target": "Hydrology",
+        "weight": 28
+      },
+      {
+        "source": "Public Health",
+        "target": "Water Policy",
+        "weight": 25
+      },
+      {
+        "source": "Hydrology",
+        "target": "Water Management",
+        "weight": 22
+      }
+    ]
+  },
+  "maturity_analysis": {
+    "emerging": [
+      "Agricultural Innovation",
+      "Agricultural Water",
+      "Aquatic Ecosystems",
+      "Artificial Intelligence/Machine Learning",
+      "Carbon Cycling & Greenhouse Gases",
+      "Climate Change",
+      "Community Engagement",
+      "Contaminants",
+      "Data Science, Informatics, & New Methods",
+      "Drought",
+      "Education (Water, Environmental, STEM, etc.)",
+      "Energy Transitions",
+      "Environmental Impact",
+      "Environmental Justice & Equity",
+      "Fish and Wildlife",
+      "Flooding",
+      "Food Safety",
+      "Food Security",
+      "Governance & Decision-Making",
+      "Great Lakes",
+      "Green/Blue Infrastructure",
+      "Groundwater",
+      "Human Wellbeing",
+      "Hydrology",
+      "Hydropower & Energy Infrastructure",
+      "Interdisciplinary Integration",
+      "Invasive Species",
+      "Land Use",
+      "Modeling & Simulation",
+      "Monitoring & Sensing",
+      "Nutrients",
+      "Public Health",
+      "Rangelands & Pasture",
+      "Recreation, Tourism, & Valuation",
+      "Remote Sensing",
+      "Renewable Energy",
+      "Rivers and Streams",
+      "Rural Development",
+      "Sediment",
+      "Social & Behavioral Sciences",
+      "Sustainability",
+      "Transdisciplinary Methods",
+      "Urban Ecosystem Services",
+      "Urban Land Use/Land Cover (LULC)",
+      "Urbanization & Smart Cities",
+      "Water Access",
+      "Water Conservation",
+      "Water Economics",
+      "Water Infrastructure",
+      "Water Management",
+      "Water Policy",
+      "Water Quality",
+      "Water Security",
+      "Water-Energy Nexus",
+      "Water/Earth Technology",
+      "Watershed Management",
+      "Wetlands",
+      "Zoonotic Disease"
+    ],
+    "growing": [],
+    "mature": [],
+    "theme_stats": {
+      "Agricultural Innovation": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 53,
+        "unique_articles": 53,
+        "age": 2,
+        "recent_activity": 27,
+        "activity_ratio": 0.5094339622641509
+      },
+      "Agricultural Water": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 64,
+        "unique_articles": 64,
+        "age": 2,
+        "recent_activity": 46,
+        "activity_ratio": 0.71875
+      },
+      "Aquatic Ecosystems": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 89,
+        "unique_articles": 89,
+        "age": 2,
+        "recent_activity": 61,
+        "activity_ratio": 0.6853932584269663
+      },
+      "Artificial Intelligence/Machine Learning": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 6,
+        "unique_articles": 6,
+        "age": 2,
+        "recent_activity": 4,
+        "activity_ratio": 0.6666666666666666
+      },
+      "Carbon Cycling & Greenhouse Gases": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 20,
+        "unique_articles": 20,
+        "age": 2,
+        "recent_activity": 12,
+        "activity_ratio": 0.6
+      },
+      "Climate Change": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 118,
+        "unique_articles": 118,
+        "age": 2,
+        "recent_activity": 74,
+        "activity_ratio": 0.6271186440677966
+      },
+      "Community Engagement": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 42,
+        "unique_articles": 42,
+        "age": 2,
+        "recent_activity": 28,
+        "activity_ratio": 0.6666666666666666
+      },
+      "Contaminants": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 171,
+        "unique_articles": 171,
+        "age": 2,
+        "recent_activity": 117,
+        "activity_ratio": 0.6842105263157895
+      },
+      "Data Science, Informatics, & New Methods": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 11,
+        "unique_articles": 11,
+        "age": 2,
+        "recent_activity": 7,
+        "activity_ratio": 0.6363636363636364
+      },
+      "Drought": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 16,
+        "unique_articles": 16,
+        "age": 2,
+        "recent_activity": 8,
+        "activity_ratio": 0.5
+      },
+      "Education (Water, Environmental, STEM, etc.)": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 16,
+        "unique_articles": 16,
+        "age": 2,
+        "recent_activity": 11,
+        "activity_ratio": 0.6875
+      },
+      "Energy Transitions": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 2,
+        "unique_articles": 2,
+        "age": 2,
+        "recent_activity": 1,
+        "activity_ratio": 0.5
+      },
+      "Environmental Impact": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 45,
+        "unique_articles": 45,
+        "age": 2,
+        "recent_activity": 33,
+        "activity_ratio": 0.7333333333333333
+      },
+      "Environmental Justice & Equity": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 32,
+        "unique_articles": 32,
+        "age": 2,
+        "recent_activity": 22,
+        "activity_ratio": 0.6875
+      },
+      "Fish and Wildlife": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 30,
+        "unique_articles": 30,
+        "age": 2,
+        "recent_activity": 18,
+        "activity_ratio": 0.6
+      },
+      "Flooding": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 6,
+        "unique_articles": 6,
+        "age": 2,
+        "recent_activity": 1,
+        "activity_ratio": 0.16666666666666666
+      },
+      "Food Safety": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 38,
+        "unique_articles": 38,
+        "age": 2,
+        "recent_activity": 25,
+        "activity_ratio": 0.6578947368421053
+      },
+      "Food Security": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 37,
+        "unique_articles": 37,
+        "age": 2,
+        "recent_activity": 20,
+        "activity_ratio": 0.5405405405405406
+      },
+      "Governance & Decision-Making": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 36,
+        "unique_articles": 36,
+        "age": 2,
+        "recent_activity": 20,
+        "activity_ratio": 0.5555555555555556
+      },
+      "Great Lakes": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 19,
+        "unique_articles": 19,
+        "age": 2,
+        "recent_activity": 11,
+        "activity_ratio": 0.5789473684210527
+      },
+      "Green/Blue Infrastructure": {
+        "first_year": 2023,
+        "last_year": 2024,
+        "total_entries": 2,
+        "unique_articles": 2,
+        "age": 1,
+        "recent_activity": 2,
+        "activity_ratio": 1.0
+      },
+      "Groundwater": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 10,
+        "unique_articles": 10,
+        "age": 2,
+        "recent_activity": 7,
+        "activity_ratio": 0.7
+      },
+      "Human Wellbeing": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 9,
+        "unique_articles": 9,
+        "age": 2,
+        "recent_activity": 5,
+        "activity_ratio": 0.5555555555555556
+      },
+      "Hydrology": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 59,
+        "unique_articles": 59,
+        "age": 2,
+        "recent_activity": 35,
+        "activity_ratio": 0.5932203389830508
+      },
+      "Hydropower & Energy Infrastructure": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 4,
+        "unique_articles": 4,
+        "age": 2,
+        "recent_activity": 1,
+        "activity_ratio": 0.25
+      },
+      "Interdisciplinary Integration": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 6,
+        "unique_articles": 6,
+        "age": 2,
+        "recent_activity": 3,
+        "activity_ratio": 0.5
+      },
+      "Invasive Species": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 18,
+        "unique_articles": 18,
+        "age": 2,
+        "recent_activity": 9,
+        "activity_ratio": 0.5
+      },
+      "Land Use": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 40,
+        "unique_articles": 40,
+        "age": 2,
+        "recent_activity": 20,
+        "activity_ratio": 0.5
+      },
+      "Modeling & Simulation": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 54,
+        "unique_articles": 54,
+        "age": 2,
+        "recent_activity": 40,
+        "activity_ratio": 0.7407407407407407
+      },
+      "Monitoring & Sensing": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 36,
+        "unique_articles": 36,
+        "age": 2,
+        "recent_activity": 22,
+        "activity_ratio": 0.6111111111111112
+      },
+      "Nutrients": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 62,
+        "unique_articles": 62,
+        "age": 2,
+        "recent_activity": 46,
+        "activity_ratio": 0.7419354838709677
+      },
+      "Public Health": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 175,
+        "unique_articles": 175,
+        "age": 2,
+        "recent_activity": 125,
+        "activity_ratio": 0.7142857142857143
+      },
+      "Rangelands & Pasture": {
+        "first_year": 2024,
+        "last_year": 2024,
+        "total_entries": 3,
+        "unique_articles": 3,
+        "age": 0,
+        "recent_activity": 3,
+        "activity_ratio": 1.0
+      },
+      "Recreation, Tourism, & Valuation": {
+        "first_year": 2022,
+        "last_year": 2023,
+        "total_entries": 4,
+        "unique_articles": 4,
+        "age": 2,
+        "recent_activity": 3,
+        "activity_ratio": 0.75
+      },
+      "Remote Sensing": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 19,
+        "unique_articles": 19,
+        "age": 2,
+        "recent_activity": 11,
+        "activity_ratio": 0.5789473684210527
+      },
+      "Renewable Energy": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 11,
+        "unique_articles": 11,
+        "age": 2,
+        "recent_activity": 6,
+        "activity_ratio": 0.5454545454545454
+      },
+      "Rivers and Streams": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 37,
+        "unique_articles": 37,
+        "age": 2,
+        "recent_activity": 23,
+        "activity_ratio": 0.6216216216216216
+      },
+      "Rural Development": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 6,
+        "unique_articles": 6,
+        "age": 2,
+        "recent_activity": 5,
+        "activity_ratio": 0.8333333333333334
+      },
+      "Sediment": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 18,
+        "unique_articles": 18,
+        "age": 2,
+        "recent_activity": 12,
+        "activity_ratio": 0.6666666666666666
+      },
+      "Social & Behavioral Sciences": {
+        "first_year": 2023,
+        "last_year": 2023,
+        "total_entries": 4,
+        "unique_articles": 4,
+        "age": 1,
+        "recent_activity": 4,
+        "activity_ratio": 1.0
+      },
+      "Sustainability": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 78,
+        "unique_articles": 78,
+        "age": 2,
+        "recent_activity": 52,
+        "activity_ratio": 0.6666666666666666
+      },
+      "Transdisciplinary Methods": {
+        "first_year": 2023,
+        "last_year": 2024,
+        "total_entries": 4,
+        "unique_articles": 4,
+        "age": 1,
+        "recent_activity": 4,
+        "activity_ratio": 1.0
+      },
+      "Urban Ecosystem Services": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 8,
+        "unique_articles": 8,
+        "age": 2,
+        "recent_activity": 7,
+        "activity_ratio": 0.875
+      },
+      "Urban Land Use/Land Cover (LULC)": {
+        "first_year": 2022,
+        "last_year": 2023,
+        "total_entries": 5,
+        "unique_articles": 5,
+        "age": 2,
+        "recent_activity": 2,
+        "activity_ratio": 0.4
+      },
+      "Urbanization & Smart Cities": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 14,
+        "unique_articles": 14,
+        "age": 2,
+        "recent_activity": 6,
+        "activity_ratio": 0.42857142857142855
+      },
+      "Water Access": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 9,
+        "unique_articles": 9,
+        "age": 2,
+        "recent_activity": 7,
+        "activity_ratio": 0.7777777777777778
+      },
+      "Water Conservation": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 17,
+        "unique_articles": 17,
+        "age": 2,
+        "recent_activity": 11,
+        "activity_ratio": 0.6470588235294118
+      },
+      "Water Economics": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 16,
+        "unique_articles": 16,
+        "age": 2,
+        "recent_activity": 7,
+        "activity_ratio": 0.4375
+      },
+      "Water Infrastructure": {
+        "first_year": 2022,
+        "last_year": 2024,
+        "total_entries": 19,
+        "unique_articles": 19,
+        "age": 2,
+        "recent_activity": 13,
+        "activity_ratio": 0.6842105263157895
+      },
+      "Water Management": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 110,
+        "unique_articles": 110,
+        "age": 2,
+        "recent_activity": 64,
+        "activity_ratio": 0.5818181818181818
+      },
+      "Water Policy": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 50,
+        "unique_articles": 50,
+        "age": 2,
+        "recent_activity": 36,
+        "activity_ratio": 0.72
+      },
+      "Water Quality": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 199,
+        "unique_articles": 199,
+        "age": 2,
+        "recent_activity": 130,
+        "activity_ratio": 0.6532663316582915
+      },
+      "Water Security": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 15,
+        "unique_articles": 15,
+        "age": 2,
+        "recent_activity": 11,
+        "activity_ratio": 0.7333333333333333
+      },
+      "Water-Energy Nexus": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 24,
+        "unique_articles": 24,
+        "age": 2,
+        "recent_activity": 14,
+        "activity_ratio": 0.5833333333333334
+      },
+      "Water/Earth Technology": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 4,
+        "unique_articles": 4,
+        "age": 2,
+        "recent_activity": 3,
+        "activity_ratio": 0.75
+      },
+      "Watershed Management": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 22,
+        "unique_articles": 22,
+        "age": 2,
+        "recent_activity": 14,
+        "activity_ratio": 0.6363636363636364
+      },
+      "Wetlands": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 11,
+        "unique_articles": 11,
+        "age": 2,
+        "recent_activity": 10,
+        "activity_ratio": 0.9090909090909091
+      },
+      "Zoonotic Disease": {
+        "first_year": 2022,
+        "last_year": 2025,
+        "total_entries": 7,
+        "unique_articles": 7,
+        "age": 2,
+        "recent_activity": 5,
+        "activity_ratio": 0.7142857142857143
+      }
+    }
+  },
+  "hub_relationships": {
+    "cross_hub_themes": {},
+    "hub_theme_matrix": {
+      "Agricultural Innovation": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 53,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Agricultural Water": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 64,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Aquatic Ecosystems": {
+        "Aquatic Ecology": 89,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Artificial Intelligence/Machine Learning": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 6,
+        "One Health Hub": 0
+      },
+      "Carbon Cycling & Greenhouse Gases": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 20,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Climate Change": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 118,
+        "One Health Hub": 0
+      },
+      "Community Engagement": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 42,
+        "One Health Hub": 0
+      },
+      "Contaminants": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 171
+      },
+      "Data Science, Informatics, & New Methods": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 11,
+        "One Health Hub": 0
+      },
+      "Drought": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 16,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Education (Water, Environmental, STEM, etc.)": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 16,
+        "One Health Hub": 0
+      },
+      "Energy Transitions": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 2,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Environmental Impact": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 45,
+        "One Health Hub": 0
+      },
+      "Environmental Justice & Equity": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 32
+      },
+      "Fish and Wildlife": {
+        "Aquatic Ecology": 30,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Flooding": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 6,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Food Safety": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 38
+      },
+      "Food Security": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 37,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Governance & Decision-Making": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 36,
+        "One Health Hub": 0
+      },
+      "Great Lakes": {
+        "Aquatic Ecology": 19,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Green/Blue Infrastructure": {
+        "Aquatic Ecology": 2,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Groundwater": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 10,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Human Wellbeing": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 9
+      },
+      "Hydrology": {
+        "Aquatic Ecology": 59,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Hydropower & Energy Infrastructure": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 4,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Interdisciplinary Integration": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 6,
+        "One Health Hub": 0
+      },
+      "Invasive Species": {
+        "Aquatic Ecology": 18,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Land Use": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 40,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Modeling & Simulation": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 54,
+        "One Health Hub": 0
+      },
+      "Monitoring & Sensing": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 36,
+        "One Health Hub": 0
+      },
+      "Nutrients": {
+        "Aquatic Ecology": 62,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Public Health": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 175
+      },
+      "Rangelands & Pasture": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 3,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Recreation, Tourism, & Valuation": {
+        "Aquatic Ecology": 4,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Remote Sensing": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 19,
+        "One Health Hub": 0
+      },
+      "Renewable Energy": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 11,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Rivers and Streams": {
+        "Aquatic Ecology": 37,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Rural Development": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 6,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Sediment": {
+        "Aquatic Ecology": 18,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Social & Behavioral Sciences": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 4,
+        "One Health Hub": 0
+      },
+      "Sustainability": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 78,
+        "One Health Hub": 0
+      },
+      "Transdisciplinary Methods": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 4,
+        "One Health Hub": 0
+      },
+      "Urban Ecosystem Services": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 8,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Urban Land Use/Land Cover (LULC)": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 5,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Urbanization & Smart Cities": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 14,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water Access": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 9
+      },
+      "Water Conservation": {
+        "Aquatic Ecology": 17,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water Economics": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 16,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water Infrastructure": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 19
+      },
+      "Water Management": {
+        "Aquatic Ecology": 110,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water Policy": {
+        "Aquatic Ecology": 50,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water Quality": {
+        "Aquatic Ecology": 199,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water Security": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 15
+      },
+      "Water-Energy Nexus": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 24,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Water/Earth Technology": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 4,
+        "One Health Hub": 0
+      },
+      "Watershed Management": {
+        "Aquatic Ecology": 22,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Wetlands": {
+        "Aquatic Ecology": 11,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 0
+      },
+      "Zoonotic Disease": {
+        "Aquatic Ecology": 0,
+        "FEW Hub": 0,
+        "None/General": 0,
+        "One Health Hub": 7
+      }
+    }
+  },
+  "quality_metrics": {
+    "theme_quality": {
+      "Agricultural Innovation": {
+        "count": 53,
+        "mean": 3.66,
+        "std": 0.553,
+        "min": 2,
+        "max": 4
+      },
+      "Agricultural Water": {
+        "count": 64,
+        "mean": 3.781,
+        "std": 0.603,
+        "min": 2,
+        "max": 5
+      },
+      "Aquatic Ecosystems": {
+        "count": 89,
+        "mean": 3.798,
+        "std": 0.66,
+        "min": 2,
+        "max": 5
+      },
+      "Carbon Cycling & Greenhouse Gases": {
+        "count": 20,
+        "mean": 4.25,
+        "std": 0.55,
+        "min": 3,
+        "max": 5
+      },
+      "Climate Change": {
+        "count": 118,
+        "mean": 3.619,
+        "std": 0.914,
+        "min": 2,
+        "max": 5
+      },
+      "Community Engagement": {
+        "count": 42,
+        "mean": 3.429,
+        "std": 0.77,
+        "min": 2,
+        "max": 5
+      },
+      "Contaminants": {
+        "count": 171,
+        "mean": 4.088,
+        "std": 0.693,
+        "min": 2,
+        "max": 5
+      },
+      "Data Science, Informatics, & New Methods": {
+        "count": 11,
+        "mean": 3.909,
+        "std": 0.701,
+        "min": 3,
+        "max": 5
+      },
+      "Drought": {
+        "count": 16,
+        "mean": 4.062,
+        "std": 1.124,
+        "min": 2,
+        "max": 5
+      },
+      "Education (Water, Environmental, STEM, etc.)": {
+        "count": 16,
+        "mean": 3.812,
+        "std": 0.655,
+        "min": 3,
+        "max": 5
+      },
+      "Environmental Impact": {
+        "count": 45,
+        "mean": 3.467,
+        "std": 0.625,
+        "min": 2,
+        "max": 5
+      },
+      "Environmental Justice & Equity": {
+        "count": 32,
+        "mean": 3.969,
+        "std": 0.595,
+        "min": 3,
+        "max": 5
+      },
+      "Fish and Wildlife": {
+        "count": 30,
+        "mean": 4.633,
+        "std": 0.556,
+        "min": 3,
+        "max": 5
+      },
+      "Food Safety": {
+        "count": 38,
+        "mean": 4.237,
+        "std": 0.675,
+        "min": 3,
+        "max": 5
+      },
+      "Food Security": {
+        "count": 37,
+        "mean": 3.838,
+        "std": 0.553,
+        "min": 2,
+        "max": 5
+      },
+      "Governance & Decision-Making": {
+        "count": 36,
+        "mean": 3.028,
+        "std": 0.56,
+        "min": 2,
+        "max": 4
+      },
+      "Great Lakes": {
+        "count": 19,
+        "mean": 3.895,
+        "std": 0.875,
+        "min": 2,
+        "max": 5
+      },
+      "Groundwater": {
+        "count": 10,
+        "mean": 3.9,
+        "std": 0.994,
+        "min": 2,
+        "max": 5
+      },
+      "Hydrology": {
+        "count": 59,
+        "mean": 4.034,
+        "std": 0.765,
+        "min": 2,
+        "max": 5
+      },
+      "Invasive Species": {
+        "count": 18,
+        "mean": 3.722,
+        "std": 1.32,
+        "min": 2,
+        "max": 5
+      },
+      "Land Use": {
+        "count": 40,
+        "mean": 3.825,
+        "std": 0.594,
+        "min": 2,
+        "max": 5
+      },
+      "Modeling & Simulation": {
+        "count": 54,
+        "mean": 4.111,
+        "std": 0.604,
+        "min": 2,
+        "max": 5
+      },
+      "Monitoring & Sensing": {
+        "count": 36,
+        "mean": 3.694,
+        "std": 0.749,
+        "min": 2,
+        "max": 5
+      },
+      "Nutrients": {
+        "count": 62,
+        "mean": 3.629,
+        "std": 1.012,
+        "min": 2,
+        "max": 5
+      },
+      "Public Health": {
+        "count": 175,
+        "mean": 3.983,
+        "std": 0.739,
+        "min": 2,
+        "max": 5
+      },
+      "Remote Sensing": {
+        "count": 19,
+        "mean": 3.789,
+        "std": 0.419,
+        "min": 3,
+        "max": 4
+      },
+      "Renewable Energy": {
+        "count": 11,
+        "mean": 3.727,
+        "std": 0.467,
+        "min": 3,
+        "max": 4
+      },
+      "Rivers and Streams": {
+        "count": 37,
+        "mean": 4.189,
+        "std": 0.66,
+        "min": 3,
+        "max": 5
+      },
+      "Sediment": {
+        "count": 18,
+        "mean": 3.444,
+        "std": 0.616,
+        "min": 2,
+        "max": 4
+      },
+      "Sustainability": {
+        "count": 78,
+        "mean": 3.474,
+        "std": 0.659,
+        "min": 2,
+        "max": 5
+      },
+      "Urbanization & Smart Cities": {
+        "count": 14,
+        "mean": 3.357,
+        "std": 0.745,
+        "min": 2,
+        "max": 5
+      },
+      "Water Conservation": {
+        "count": 17,
+        "mean": 3.059,
+        "std": 0.827,
+        "min": 2,
+        "max": 5
+      },
+      "Water Economics": {
+        "count": 16,
+        "mean": 3.5,
+        "std": 0.516,
+        "min": 3,
+        "max": 4
+      },
+      "Water Infrastructure": {
+        "count": 19,
+        "mean": 2.947,
+        "std": 0.524,
+        "min": 2,
+        "max": 4
+      },
+      "Water Management": {
+        "count": 110,
+        "mean": 3.564,
+        "std": 0.628,
+        "min": 2,
+        "max": 5
+      },
+      "Water Policy": {
+        "count": 50,
+        "mean": 3.44,
+        "std": 0.675,
+        "min": 2,
+        "max": 5
+      },
+      "Water Quality": {
+        "count": 199,
+        "mean": 3.91,
+        "std": 0.805,
+        "min": 2,
+        "max": 5
+      },
+      "Water Security": {
+        "count": 15,
+        "mean": 3.8,
+        "std": 0.941,
+        "min": 2,
+        "max": 5
+      },
+      "Water-Energy Nexus": {
+        "count": 24,
+        "mean": 3.458,
+        "std": 0.833,
+        "min": 2,
+        "max": 5
+      },
+      "Watershed Management": {
+        "count": 22,
+        "mean": 3.409,
+        "std": 0.59,
+        "min": 2,
+        "max": 4
+      },
+      "Wetlands": {
+        "count": 11,
+        "mean": 3.636,
+        "std": 0.674,
+        "min": 3,
+        "max": 5
+      }
+    }
+  },
+  "metadata": {
+    "total_themes": 58,
+    "analysis_date": "2025-07-30T00:00:16.217211",
+    "top_themes_for_viz": [
+      "Water Quality",
+      "Public Health",
+      "Contaminants",
+      "Climate Change",
+      "Water Management",
+      "Aquatic Ecosystems",
+      "Sustainability",
+      "Agricultural Water",
+      "Nutrients",
+      "Hydrology",
+      "Modeling & Simulation",
+      "Agricultural Innovation",
+      "Water Policy"
+    ]
+  }
+}

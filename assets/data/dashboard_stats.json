@@ -1,0 +1,25 @@
+{
+  "total_publications": 749,
+  "active_faculty": 60,
+  "research_areas": 58,
+  "research_hubs": 4,
+  "time_range": "2020-2024",
+  "hub_distribution": {
+    "Aquatic Ecology": 940,
+    "None/General": 690,
+    "One Health Hub": 575,
+    "FEW Hub": 482
+  },
+  "top_themes": {
+    "Water Quality": 221,
+    "Public Health": 212,
+    "Contaminants": 203,
+    "Climate Change": 187,
+    "Water Management": 143,
+    "Aquatic Ecosystems": 120,
+    "Sustainability": 118,
+    "Agricultural Water": 98,
+    "Nutrients": 82,
+    "Land Use": 76
+  }
+}

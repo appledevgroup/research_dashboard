@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Hub Comparison - Water Alliance Dashboard</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Fixed Dashboard Styles -->
+    <link rel="stylesheet" href="../../assets/css/shared-dashboard.css">
+    <link rel="stylesheet" href="hub-comparison.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1><i class="fas fa-water"></i> Water Alliance Research Analytics</h1>
+                <nav class="breadcrumb">
+                    <a href="../../landing_page.html"><i class="fas fa-home"></i> Home</a>
+                    <span class="separator">></span>
+                    <span class="current">Research Hub Comparison</span>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn btn-secondary" id="helpBtn">
+                    <i class="fas fa-question-circle"></i> Help
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-header">
+                <h3><i class="fas fa-filter"></i> Filters</h3>
+                <button class="btn-clear" id="clearFilters">Clear All</button>
+            </div>
+            
+            <!-- Hub Selection Filter -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <i class="fas fa-project-diagram"></i> Research Hubs
+                </label>
+                <div class="hub-checkboxes" id="hubFilters">
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="Aquatic Ecology" checked>
+                        <span class="checkmark"></span>
+                        Aquatic Ecology
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="FEW Hub" checked>
+                        <span class="checkmark"></span>
+                        FEW Hub
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="One Health Hub" checked>
+                        <span class="checkmark"></span>
+                        One Health Hub
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="None/General" checked>
+                        <span class="checkmark"></span>
+                        General
+                    </label>
+                </div>
+            </div>
+
+            <!-- Date Range Filter -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <i class="fas fa-calendar-alt"></i> Publication Period
+                </label>
+                <div class="date-range-container">
+                    <div class="date-range-slider">
+                        <input type="range" id="startYear" min="2020" max="2024" value="2020" class="slider">
+                        <input type="range" id="endYear" min="2020" max="2024" value="2024" class="slider">
+                    </div>
+                    <div class="date-range-display">
+                        <span id="dateRangeText">2020 - 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Themes Filter -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <i class="fas fa-tags"></i> Research Themes
+                </label>
+                <div class="theme-search">
+                    <input type="text" id="themeSearch" placeholder="Search themes..." class="search-input">
+                    <div class="theme-tags" id="selectedThemes"></div>
+                </div>
+            </div>
+
+            <!-- Comparison Mode -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <i class="fas fa-balance-scale"></i> Comparison Mode
+                </label>
+                <select id="comparisonMode" class="select-input">
+                    <option value="all">All Hubs</option>
+                    <option value="selected">Selected Hubs Only</option>
+                    <option value="pairwise">Pairwise Comparison</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+            <!-- Statistics Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalHubs">4</div>
+                        <div class="stat-label">Research Hubs</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalPublications">Loading...</div>
+                        <div class="stat-label">Total Publications</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="activeFaculty">60</div>
+                        <div class="stat-label">Active Faculty</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-network-wired"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="crossHubProjects">12</div>
+                        <div class="stat-label">Cross-Hub Projects</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worksheet Tabs -->
+            <div class="worksheet-tabs">
+                <button class="tab-button active" data-worksheet="overview">
+                    <i class="fas fa-chart-pie"></i> Hub Overview
+                </button>
+                <button class="tab-button" data-worksheet="comparison">
+                    <i class="fas fa-balance-scale"></i> Hub Comparison
+                </button>
+                <button class="tab-button" data-worksheet="collaboration">
+                    <i class="fas fa-network-wired"></i> Cross-Hub Collaboration
+                </button>
+                <button class="tab-button" data-worksheet="evolution">
+                    <i class="fas fa-chart-line"></i> Hub Evolution
+                </button>
+            </div>
+
+            <!-- Worksheet Content -->
+            <div class="worksheet-content">
+                <!-- Hub Overview Worksheet -->
+                <div class="worksheet active" id="overview-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Research Hub Overview</h2>
+                        <p>Comprehensive view of all research hubs and their characteristics</p>
+                    </div>
+                    
+                    <!-- Hub Summary Cards -->
+                    <div class="hub-cards-container">
+                        <div class="hub-card" data-hub="Aquatic Ecology">
+                            <div class="hub-card-header">
+                                <h3>Aquatic Ecology</h3>
+                                <div class="hub-publications">747 publications</div>
+                            </div>
+                            <div class="hub-card-content">
+                                <div class="top-themes">
+                                    <h4>Top Research Themes</h4>
+                                    <div class="theme-list" id="aquatic-themes"></div>
+                                </div>
+                                <div class="active-faculty">
+                                    <h4>Most Active Faculty</h4>
+                                    <div class="faculty-list" id="aquatic-faculty"></div>
+                                </div>
+                                <div class="trend-indicator">
+                                    <span class="trend growing">
+                                        <i class="fas fa-arrow-up"></i> Growing
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hub-card" data-hub="FEW Hub">
+                            <div class="hub-card-header">
+                                <h3>FEW Hub</h3>
+                                <div class="hub-publications">339 publications</div>
+                            </div>
+                            <div class="hub-card-content">
+                                <div class="top-themes">
+                                    <h4>Top Research Themes</h4>
+                                    <div class="theme-list" id="few-themes"></div>
+                                </div>
+                                <div class="active-faculty">
+                                    <h4>Most Active Faculty</h4>
+                                    <div class="faculty-list" id="few-faculty"></div>
+                                </div>
+                                <div class="trend-indicator">
+                                    <span class="trend stable">
+                                        <i class="fas fa-minus"></i> Stable
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hub-card" data-hub="One Health Hub">
+                            <div class="hub-card-header">
+                                <h3>One Health Hub</h3>
+                                <div class="hub-publications">475 publications</div>
+                            </div>
+                            <div class="hub-card-content">
+                                <div class="top-themes">
+                                    <h4>Top Research Themes</h4>
+                                    <div class="theme-list" id="onehealth-themes"></div>
+                                </div>
+                                <div class="active-faculty">
+                                    <h4>Most Active Faculty</h4>
+                                    <div class="faculty-list" id="onehealth-faculty"></div>
+                                </div>
+                                <div class="trend-indicator">
+                                    <span class="trend growing">
+                                        <i class="fas fa-arrow-up"></i> Growing
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hub-card" data-hub="None/General">
+                            <div class="hub-card-header">
+                                <h3>General Research</h3>
+                                <div class="hub-publications">479 publications</div>
+                            </div>
+                            <div class="hub-card-content">
+                                <div class="top-themes">
+                                    <h4>Top Research Themes</h4>
+                                    <div class="theme-list" id="general-themes"></div>
+                                </div>
+                                <div class="active-faculty">
+                                    <h4>Most Active Faculty</h4>
+                                    <div class="faculty-list" id="general-faculty"></div>
+                                </div>
+                                <div class="trend-indicator">
+                                    <span class="trend stable">
+                                        <i class="fas fa-minus"></i> Stable
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hub Distribution Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Hub Distribution</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn-sm" id="chartTypeToggle">Switch to Bar Chart</button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <div id="hubDistributionChart" class="chart-plot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other worksheets will be loaded dynamically -->
+                <div class="worksheet" id="comparison-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Hub Comparison Analysis</h2>
+                        <p>Side-by-side comparison of research hub characteristics</p>
+                    </div>
+                    <div id="comparisonContent"></div>
+                </div>
+
+                <div class="worksheet" id="collaboration-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Cross-Hub Collaboration</h2>
+                        <p>Analysis of collaboration patterns between research hubs</p>
+                    </div>
+                    <div id="collaborationContent"></div>
+                </div>
+
+                <div class="worksheet" id="evolution-worksheet">
+                    <div class="worksheet-header">
+                        <h2>Hub Evolution Timeline</h2>
+                        <p>Research hub development and trends over time</p>
+                    </div>
+                    <div id="evolutionContent"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading hub analysis...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="hub-comparison.js"></script>
+    <script src="worksheets/hub-overview.js"></script>
+    <script src="worksheets/hub-comparison.js"></script>
+    <script src="worksheets/hub-collaboration.js"></script>
+    <script src="worksheets/hub-evolution.js"></script>
+    <script src="filters/hub-filters.js"></script>
+</body>
+</html>

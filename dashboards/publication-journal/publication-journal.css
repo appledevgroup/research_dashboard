@@ -1,0 +1,1254 @@
+/* Publication & Journal Analysis Dashboard Styles */
+
+/* Journal Overview Specific Styles */
+.journal-overview-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.journal-chart-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.journal-stats-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container {
+    width: 100%;
+    height: 600px;
+}
+
+.chart-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.chart-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.chart-header p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.chart-content {
+    width: 100%;
+    height: 500px;
+}
+
+/* Statistics Table */
+.stats-table-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-header {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.table-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.table-content {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.stats-table th {
+    background: #f8f9fa;
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.stats-table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #dee2e6;
+    color: #555;
+}
+
+.stats-table tbody tr:hover {
+    background: #f8f9fa;
+    cursor: pointer;
+}
+
+.stats-table .journal-name {
+    font-weight: 500;
+    color: #0059b3;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stats-table .publication-count {
+    font-weight: 600;
+    text-align: center;
+}
+
+.stats-table .percentage {
+    text-align: center;
+    color: #666;
+}
+
+/* Worksheet Tabs */
+.worksheet-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.worksheet-tab {
+    background: transparent;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.worksheet-tab:hover {
+    color: #0059b3;
+    background: #f8f9fa;
+}
+
+.worksheet-tab.active {
+    color: #0059b3;
+    border-bottom-color: #0059b3;
+    background: #f8f9fa;
+}
+
+.worksheet-tab i {
+    margin-right: 0.5rem;
+}
+
+/* Worksheet Content */
+.worksheet {
+    display: none;
+}
+
+.worksheet.active {
+    display: block;
+}
+
+.worksheet-header {
+    margin-bottom: 2rem;
+}
+
+.worksheet-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.worksheet-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Coming Soon Placeholder */
+.coming-soon {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #666;
+}
+
+.coming-soon i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #0059b3;
+}
+
+.coming-soon p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Filter Enhancements */
+.filter-select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    background: #fff;
+}
+
+.filter-select[multiple] {
+    height: 120px;
+}
+
+.filter-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.date-range span {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.range-filter {
+    margin-top: 0.5rem;
+}
+
+.range-filter input[type="range"] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.range-labels #relevanceValue {
+    font-weight: 600;
+    color: #0059b3;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .journal-overview-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .journal-stats-section {
+        order: -1;
+    }
+    
+    .stats-table-container {
+        height: auto;
+    }
+    
+    .table-content {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .worksheet-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .worksheet-tab {
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .chart-container {
+        height: 400px;
+    }
+    
+    .chart-content {
+        height: 300px;
+    }
+}
+
+/* Loading States */
+.loading-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    color: #666;
+    font-size: 1rem;
+}
+
+.loading-chart i {
+    margin-right: 0.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Chart Hover Effects */
+.recharts-bar-rectangle:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* Custom Scrollbar for Table */
+.table-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.table-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.table-content::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Faculty-Journal Analysis Specific Styles */
+.faculty-journal-controls {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 150px;
+}
+
+.control-group label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.faculty-journal-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.faculty-journal-matrix-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.faculty-diversity-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.matrix-container {
+    width: 100%;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.matrix-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.matrix-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.matrix-header p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.matrix-content {
+    flex: 1;
+    overflow: auto;
+    max-height: 500px;
+}
+
+.diversity-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.diversity-header {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.diversity-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.diversity-header p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.diversity-content {
+    flex: 1;
+    height: 500px;
+}
+
+/* Faculty-Journal Matrix Table */
+.faculty-journal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 600px;
+}
+
+.faculty-journal-table th {
+    background: #f8f9fa;
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #dee2e6;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    font-size: 0.8rem;
+}
+
+.faculty-journal-table th.faculty-header {
+    background: #e9ecef;
+    text-align: left;
+    padding-left: 0.5rem;
+    min-width: 150px;
+    max-width: 200px;
+    position: sticky;
+    left: 0;
+    z-index: 11;
+}
+
+.faculty-journal-table td {
+    padding: 0.25rem;
+    border: 1px solid #dee2e6;
+    text-align: center;
+    position: relative;
+}
+
+.faculty-journal-table td.faculty-name {
+    background: #f8f9fa;
+    text-align: left;
+    padding-left: 0.5rem;
+    font-weight: 500;
+    color: #0059b3;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    min-width: 150px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.faculty-journal-table td.publication-cell {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 40px;
+    height: 30px;
+}
+
+.faculty-journal-table td.publication-cell:hover {
+    background: #e3f2fd;
+    transform: scale(1.1);
+    z-index: 10;
+    border: 2px solid #0059b3;
+}
+
+.faculty-journal-table td.publication-cell.has-publications {
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Heatmap Colors */
+.heat-1 { background-color: #e3f2fd; color: #333; }
+.heat-2 { background-color: #bbdefb; color: #333; }
+.heat-3 { background-color: #90caf9; color: #333; }
+.heat-4 { background-color: #64b5f6; color: #fff; }
+.heat-5 { background-color: #42a5f5; color: #fff; }
+.heat-6 { background-color: #2196f3; color: #fff; }
+.heat-7 { background-color: #1e88e5; color: #fff; }
+.heat-8 { background-color: #1976d2; color: #fff; }
+.heat-9 { background-color: #1565c0; color: #fff; }
+.heat-10 { background-color: #0d47a1; color: #fff; }
+
+/* Publication Details Popup */
+.publication-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.publication-popup-header {
+    background: #0059b3;
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.publication-popup-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.popup-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.publication-popup-content {
+    padding: 1.5rem;
+}
+
+.publication-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.publication-item {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 1rem;
+}
+
+.publication-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.publication-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.publication-meta {
+    font-size: 0.9rem;
+    color: #666;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.publication-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+/* Responsive Design for Faculty-Journal */
+@media (max-width: 1200px) {
+    .faculty-journal-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .faculty-diversity-section {
+        order: -1;
+    }
+    
+    .diversity-container {
+        height: auto;
+    }
+    
+    .diversity-content {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .faculty-journal-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .control-group {
+        min-width: auto;
+    }
+    
+    .matrix-container {
+        height: 500px;
+    }
+    
+    .matrix-content {
+        max-height: 400px;
+    }
+    
+    .faculty-journal-table {
+        font-size: 0.75rem;
+    }
+    
+    .faculty-journal-table th,
+    .faculty-journal-table td {
+        padding: 0.2rem;
+    }
+}
+
+/* Timeline Analysis Specific Styles */
+.timeline-controls {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.timeline-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.timeline-main-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-summary-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-chart-container {
+    width: 100%;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-chart-content {
+    flex: 1;
+    height: 500px;
+}
+
+.yearly-distribution-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.yearly-chart-content {
+    height: 250px;
+    margin-top: 1rem;
+}
+
+.timeline-stats-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stats-header {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.stats-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.timeline-stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.timeline-stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.timeline-stat-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-stat-item .stat-label {
+    font-weight: 500;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.timeline-stat-item .stat-value {
+    font-weight: 600;
+    color: #0059b3;
+    font-size: 0.9rem;
+    text-align: right;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Timeline Chart Styling */
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    font-size: 0.85rem;
+}
+
+.legend-item:hover {
+    background: #e9ecef;
+}
+
+.legend-item.disabled {
+    opacity: 0.5;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-text {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Timeline Filter Controls */
+.timeline-controls .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 150px;
+}
+
+.timeline-controls select[multiple] {
+    height: 80px;
+    font-size: 0.85rem;
+}
+
+.timeline-controls input[type="month"] {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* Trend Indicators */
+.trend-up {
+    color: #28a745;
+}
+
+.trend-down {
+    color: #dc3545;
+}
+
+.trend-stable {
+    color: #6c757d;
+}
+
+.trend-up::before {
+    content: "↗ ";
+}
+
+.trend-down::before {
+    content: "↘ ";
+}
+
+.trend-stable::before {
+    content: "→ ";
+}
+
+/* Responsive Design for Timeline */
+@media (max-width: 1200px) {
+    .timeline-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .timeline-summary-section {
+        order: -1;
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    .yearly-distribution-container,
+    .timeline-stats-container {
+        flex: 1;
+    }
+    
+    .yearly-chart-content {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .timeline-controls .control-group {
+        min-width: auto;
+    }
+    
+    .timeline-summary-section {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .timeline-chart-container {
+        height: 500px;
+    }
+    
+    .timeline-chart-content {
+        height: 400px;
+    }
+    
+    .timeline-legend {
+        gap: 0.5rem;
+    }
+    
+    .legend-item {
+        font-size: 0.8rem;
+    }
+}
+
+/* Loading State for Timeline */
+.timeline-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    color: #666;
+    font-size: 1rem;
+}
+
+.timeline-loading i {
+    margin-right: 0.5rem;
+    animation: spin 1s linear infinite;
+}
+
+/* Publication Patterns Specific Styles */
+.pattern-controls {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.pattern-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.pattern-main-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.pattern-chart-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.pattern-chart-content {
+    height: 500px;
+    margin-top: 1rem;
+}
+
+.pattern-category-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-chart-content {
+    height: 300px;
+    margin-top: 1rem;
+}
+
+.pattern-insights-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.insights-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.insights-header {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.insights-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.insights-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.insight-group h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0059b3;
+    margin-bottom: 0.75rem;
+}
+
+.insight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.insight-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.insight-item .item-name {
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+}
+
+.insight-item .item-value {
+    font-weight: 600;
+    color: #0059b3;
+    white-space: nowrap;
+}
+
+.pattern-stats-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pattern-stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pattern-stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pattern-stat-item:last-child {
+    border-bottom: none;
+}
+
+.pattern-stat-item .stat-label {
+    font-weight: 500;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.pattern-stat-item .stat-value {
+    font-weight: 600;
+    color: #0059b3;
+    font-size: 0.9rem;
+}
+
+/* Quadrant Analysis Styles */
+.quadrant-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.quadrant-label {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #666;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quadrant-label.top-right {
+    top: 10%;
+    right: 5%;
+    color: #28a745;
+}
+
+.quadrant-label.top-left {
+    top: 10%;
+    left: 5%;
+    color: #17a2b8;
+}
+
+.quadrant-label.bottom-right {
+    bottom: 10%;
+    right: 5%;
+    color: #ffc107;
+}
+
+.quadrant-label.bottom-left {
+    bottom: 10%;
+    left: 5%;
+    color: #6c757d;
+}
+
+/* Pattern Control Styles */
+.pattern-controls .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 150px;
+}
+
+.pattern-controls select[multiple] {
+    height: 80px;
+    font-size: 0.85rem;
+}
+
+.pattern-controls input[type="number"] {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    width: 80px;
+}
+
+/* Category Colors */
+.category-broad-appeal {
+    color: #28a745;
+}
+
+.category-specialist {
+    color: #ffc107;
+}
+
+.category-emerging {
+    color: #17a2b8;
+}
+
+.category-niche {
+    color: #6c757d;
+}
+
+/* Responsive Design for Patterns */
+@media (max-width: 1200px) {
+    .pattern-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .pattern-insights-section {
+        order: -1;
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    .insights-container,
+    .pattern-stats-container {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .pattern-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .pattern-controls .control-group {
+        min-width: auto;
+    }
+    
+    .pattern-main-section {
+        gap: 1rem;
+    }
+    
+    .pattern-chart-content {
+        height: 400px;
+    }
+    
+    .category-chart-content {
+        height: 250px;
+    }
+    
+    .pattern-insights-section {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .insights-content {
+        gap: 1rem;
+    }
+    
+    .insight-item {
+        font-size: 0.8rem;
+    }
+}
+
+/* Loading State for Patterns */
+.pattern-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    color: #666;
+    font-size: 1rem;
+}
+
+.pattern-loading i {
+    margin-right: 0.5rem;
+    animation: spin 1s linear infinite;
+}

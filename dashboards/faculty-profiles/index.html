@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Research Profiles - Water Alliance Dashboard</title>
+    
+    <!-- External Dependencies -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fixed Local Styles -->
+    <link rel="stylesheet" href="../../assets/css/shared-dashboard.css">
+    <link rel="stylesheet" href="faculty-profiles.css">
+    
+    <!-- Visualization Libraries -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- XLSX Library for Excel file reading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1><i class="fas fa-tint"></i> Water Alliance Research Analytics</h1>
+                <nav class="breadcrumb">
+                    <a href="../../landing_page.html"><i class="fas fa-home"></i> Home</a>
+                    <span class="breadcrumb-separator">></span>
+                    <span class="current-page">Faculty Research Profiles</span>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="btn-secondary" id="export-btn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn-secondary" id="help-btn">
+                    <i class="fas fa-question-circle"></i> Help
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <!-- Key Metrics Cards -->
+        <section class="metrics-section">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="total-faculty">60</h3>
+                        <p>Active Faculty</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="total-publications">574</h3>
+                        <p>Total Publications</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="collaboration-score">8.2</h3>
+                        <p>Avg Collaboration Score</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="research-diversity">3.7</h3>
+                        <p>Avg Research Diversity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Filter Sidebar -->
+            <aside class="filter-sidebar">
+                <div class="filter-header">
+                    <h3><i class="fas fa-filter"></i> Filters</h3>
+                    <button class="btn-text" id="clear-filters">Clear All</button>
+                </div>
+
+                <!-- Faculty Selection -->
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-user"></i> Faculty Selection
+                    </label>
+                    <div class="faculty-search">
+                        <input type="text" id="faculty-search" placeholder="Search faculty..." class="search-input">
+                        <div class="faculty-list" id="faculty-list">
+                            <!-- Faculty checkboxes will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Range -->
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-calendar"></i> Publication Period
+                    </label>
+                    <div class="date-range-container">
+                        <div class="range-inputs">
+                            <input type="range" id="start-year" min="2020" max="2024" value="2020" class="range-input">
+                            <input type="range" id="end-year" min="2020" max="2024" value="2024" class="range-input">
+                        </div>
+                        <div class="range-labels">
+                            <span id="start-year-label">2020</span>
+                            <span id="end-year-label">2024</span>
+                        </div>
+                        <div class="date-presets">
+                            <button class="preset-btn" data-range="2020-2024">All Years</button>
+                            <button class="preset-btn" data-range="2023-2024">Recent</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Hubs -->
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-sitemap"></i> Research Hubs
+                    </label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="Aquatic Ecology" checked> Aquatic Ecology
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="FEW Hub" checked> FEW Hub
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="One Health Hub" checked> One Health Hub
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="None/General" checked> General
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Research Themes -->
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-tags"></i> Research Themes
+                    </label>
+                    <div class="theme-search">
+                        <input type="text" id="theme-search" placeholder="Search themes..." class="search-input">
+                        <div class="theme-list" id="theme-list">
+                            <!-- Top themes will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Publication Volume -->
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-chart-bar"></i> Publication Volume
+                    </label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="volume" value="all" checked> All Faculty
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="volume" value="high"> High (10+ pubs)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="volume" value="medium"> Medium (5-9 pubs)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="volume" value="low"> Low (1-4 pubs)
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Worksheet Tabs -->
+                <div class="worksheet-tabs">
+                    <button class="tab-btn active" data-worksheet="overview">
+                        <i class="fas fa-th-large"></i> Faculty Overview
+                    </button>
+                    <button class="tab-btn" data-worksheet="profiles">
+                        <i class="fas fa-user-circle"></i> Individual Profiles
+                    </button>
+                    <button class="tab-btn" data-worksheet="network">
+                        <i class="fas fa-project-diagram"></i> Collaboration Network
+                    </button>
+                    <button class="tab-btn" data-worksheet="evolution">
+                        <i class="fas fa-chart-line"></i> Research Evolution
+                    </button>
+                </div>
+
+                <!-- Worksheet Content -->
+                <div class="worksheet-content">
+                    <!-- Faculty Overview Worksheet -->
+                    <div id="overview-worksheet" class="worksheet active">
+                        <div class="worksheet-header">
+                            <h2>Faculty Research Portfolio Matrix</h2>
+                            <div class="worksheet-controls">
+                                <select id="matrix-sort" class="control-select">
+                                    <option value="publications">Sort by Publications</option>
+                                    <option value="diversity">Sort by Diversity</option>
+                                    <option value="recent">Sort by Recent Activity</option>
+                                </select>
+                                <button class="btn-secondary" id="matrix-compare">
+                                    <i class="fas fa-balance-scale"></i> Compare Mode
+                                </button>
+                            </div>
+                        </div>
+                        <div class="visualization-container">
+                            <div id="faculty-matrix" class="chart-container">
+                                <!-- Matrix visualization will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individual Profiles Worksheet -->
+                    <div id="profiles-worksheet" class="worksheet">
+                        <div class="worksheet-header">
+                            <h2>Individual Faculty Profiles</h2>
+                            <div class="worksheet-controls">
+                                <select id="profile-faculty" class="control-select">
+                                    <option value="">Select Faculty Member...</option>
+                                    <!-- Options populated by JS -->
+                                </select>
+                                <button class="btn-secondary" id="profile-export">
+                                    <i class="fas fa-file-pdf"></i> Export Profile
+                                </button>
+                            </div>
+                        </div>
+                        <div class="profile-content">
+                            <div class="profile-summary" id="profile-summary">
+                                <div class="profile-placeholder">
+                                    <i class="fas fa-user-circle"></i>
+                                    <p>Select a faculty member to view their research profile</p>
+                                </div>
+                            </div>
+                            <div class="profile-charts">
+                                <div class="chart-row">
+                                    <div id="faculty-timeline" class="chart-container half-width">
+                                        <h3>Publication Timeline</h3>
+                                    </div>
+                                    <div id="faculty-radar" class="chart-container half-width">
+                                        <h3>Research Expertise</h3>
+                                    </div>
+                                </div>
+                                <div id="faculty-publications" class="chart-container">
+                                    <h3>Publication Details</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collaboration Network Worksheet -->
+                    <div id="network-worksheet" class="worksheet">
+                        <div class="worksheet-header">
+                            <h2>Faculty Collaboration Network</h2>
+                            <div class="worksheet-controls">
+                                <select id="network-layout" class="control-select">
+                                    <option value="force">Force-Directed</option>
+                                    <option value="circular">Circular</option>
+                                    <option value="hierarchical">Hierarchical</option>
+                                </select>
+                                <select id="network-filter" class="control-select">
+                                    <option value="all">All Faculty (60)</option>
+                                    <option value="top20">Top 20 Active</option>
+                                    <option value="hub">By Hub</option>
+                                </select>
+                                <button class="btn-secondary" id="network-reset">
+                                    <i class="fas fa-redo"></i> Reset View
+                                </button>
+                            </div>
+                        </div>
+                        <div class="visualization-container">
+                            <div id="collaboration-network" class="chart-container">
+                                <div class="loading-overlay">
+                                    <div class="spinner"></div>
+                                    <p>Building collaboration network...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Research Evolution Worksheet -->
+                    <div id="evolution-worksheet" class="worksheet">
+                        <div class="worksheet-header">
+                            <h2>Faculty Research Evolution</h2>
+                            <div class="worksheet-controls">
+                                <select id="evolution-view" class="control-select">
+                                    <option value="timeline">Multi-Faculty Timeline</option>
+                                    <option value="radar-evolution">Expertise Evolution</option>
+                                    <option value="trend-analysis">Trend Analysis</option>
+                                </select>
+                                <button class="btn-secondary" id="evolution-play">
+                                    <i class="fas fa-play"></i> Play Animation
+                                </button>
+                            </div>
+                        </div>
+                        <div class="visualization-container">
+                            <div id="research-evolution" class="chart-container">
+                                <!-- Research Evolution visualizations will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Faculty Detail Modal -->
+    <div id="faculty-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-faculty-name">Faculty Profile</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="faculty-profile-detail">
+                    <div class="profile-info">
+                        <div class="profile-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="modal-faculty-title">Faculty Member</h3>
+                            <p id="modal-faculty-affiliation">Water Alliance Research Network</p>
+                            <div class="profile-stats">
+                                <span class="stat">
+                                    <strong id="modal-faculty-pubs">0</strong> Publications
+                                </span>
+                                <span class="stat">
+                                    <strong id="modal-faculty-themes">0</strong> Research Themes
+                                </span>
+                                <span class="stat">
+                                    <strong id="modal-faculty-years">0</strong> Active Years
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-charts-modal">
+                        <div id="modal-timeline" class="modal-chart"></div>
+                        <div id="modal-network" class="modal-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading faculty data...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="faculty-profiles.js"></script>
+</body>
+</html>

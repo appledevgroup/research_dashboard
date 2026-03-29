@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Landscape - Water Alliance Analytics</title>
+    <link rel="stylesheet" href="../../assets/css/landing-page.css">
+    <link rel="stylesheet" href="research-landscape.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <!-- XLSX Library for Excel file reading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../../landing_page.html" class="breadcrumb-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">Research Landscape</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-title-section">
+                <h1 class="dashboard-title">
+                    <i class="fas fa-chart-line dashboard-icon"></i>
+                    Research Landscape Overview
+                </h1>
+                <p class="dashboard-subtitle">Explore research trends, publication patterns, and thematic evolution over time</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Key Metrics Cards -->
+    <section class="metrics-section">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-number" id="total-publications">574</div>
+                        <div class="metric-label">Total Publications</div>
+                        <div class="metric-change positive" id="publication-change">+12% YoY</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-number" id="active-faculty">60</div>
+                        <div class="metric-label">Active Faculty</div>
+                        <div class="metric-change positive" id="faculty-change">+5% YoY</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-number" id="research-breadth">58</div>
+                        <div class="metric-label">Research Breadth</div>
+                        <div class="metric-change neutral" id="breadth-change">Active Areas</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-number" id="time-range">2020-2024</div>
+                        <div class="metric-label">Time Range</div>
+                        <div class="metric-change neutral" id="range-info">5 Years</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- Filter Sidebar -->
+                <aside class="filter-sidebar">
+                    <div class="filter-header">
+                        <h3><i class="fas fa-filter"></i> Filters</h3>
+                        <button class="filter-reset" id="reset-filters">Reset All</button>
+                    </div>
+                    
+                    <!-- Faculty Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Faculty</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="faculty-filter">
+                                <option value="all" selected>All Faculty</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date Range Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Date Range</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="date-range-filter">
+                                <option value="all" selected>All Time</option>
+                                <option value="last-year">Last Year</option>
+                                <option value="last-3-years">Last 3 Years</option>
+                                <option value="last-5-years">Last 5 Years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Hub Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Research Hubs</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="hub-filter">
+                                <option value="all" selected>All Hubs</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Research Themes Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Research Themes</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="theme-filter">
+                                <option value="all" selected>All Themes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Relevance Score Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Relevance Score</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="relevance-filter">
+                                <option value="all" selected>All Scores</option>
+                                <option value="high">High (8+)</option>
+                                <option value="medium">Medium (6-8)</option>
+                                <option value="low">Low (<6)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Research Activity Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Activity Level</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="activity-filter">
+                                <option value="all" selected>All Levels</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Research Maturity Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Research Maturity</label>
+                        <div class="filter-control">
+                            <select class="filter-select" id="maturity-filter">
+                                <option value="all" selected>All Types</option>
+                            </select>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <div class="dashboard-content">
+                    <!-- Worksheet Tabs -->
+                    <div class="worksheet-tabs">
+                        <button class="tab-button worksheet-btn active" data-worksheet="overview">
+                            <i class="fas fa-chart-area"></i> Overview
+                        </button>
+                        <button class="tab-button worksheet-btn" data-worksheet="timeline">
+                            <i class="fas fa-chart-line"></i> Timeline Analysis
+                        </button>
+                        <button class="tab-button worksheet-btn" data-worksheet="intensity">
+                            <i class="fas fa-th"></i> Research Intensity
+                        </button>
+                        <button class="tab-button worksheet-btn" data-worksheet="distribution">
+                            <i class="fas fa-chart-pie"></i> Hub Distribution
+                        </button>
+                    </div>
+
+                    <!-- Worksheet Content -->
+                    <div class="worksheet-content">
+                        <!-- Visualization Container for New Implementation -->
+                        <div id="visualization-container"></div>
+                        
+                        <!-- Overview Worksheet -->
+                        <div class="worksheet active" id="worksheet-overview">
+                            <div class="visualization-grid">
+                                <div class="viz-container large">
+                                    <div class="viz-header">
+                                        <h3>Research Evolution Timeline</h3>
+                                        <div class="viz-controls">
+                                            <button class="control-btn" id="timeline-zoom-reset">
+                                                <i class="fas fa-expand-arrows-alt"></i> Reset Zoom
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="viz-content" id="timeline-chart"></div>
+                                </div>
+                                <div class="viz-container medium">
+                                    <div class="viz-header">
+                                        <h3>Top Research Themes</h3>
+                                    </div>
+                                    <div class="viz-content" id="themes-summary"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Analysis Worksheet -->
+                        <div class="worksheet" id="worksheet-timeline">
+                            <div class="visualization-grid">
+                                <div class="viz-container full-width">
+                                    <div class="viz-header">
+                                        <h3>Detailed Timeline Analysis</h3>
+                                        <div class="viz-controls">
+                                            <select class="control-select" id="timeline-grouping">
+                                                <option value="subcategory">By Research Theme</option>
+                                                <option value="hub">By Research Hub</option>
+                                                <option value="faculty">By Faculty</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="viz-content" id="detailed-timeline"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Research Intensity Worksheet -->
+                        <div class="worksheet" id="worksheet-intensity">
+                            <div class="visualization-grid">
+                                <div class="viz-container full-width">
+                                    <div class="viz-header">
+                                        <h3>Research Intensity Heatmap</h3>
+                                        <div class="viz-controls">
+                                            <button class="control-btn" id="heatmap-toggle">
+                                                <i class="fas fa-palette"></i> Toggle Color Scale
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="viz-content" id="intensity-heatmap"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hub Distribution Worksheet -->
+                        <div class="worksheet" id="worksheet-distribution">
+                            <div class="visualization-grid">
+                                <div class="viz-container large">
+                                    <div class="viz-header">
+                                        <h3>Hub Distribution Sunburst</h3>
+                                        <div class="viz-controls">
+                                            <button class="control-btn" id="sunburst-reset">
+                                                <i class="fas fa-home"></i> Reset View
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="viz-content" id="sunburst-chart"></div>
+                                </div>
+                                <div class="viz-container medium">
+                                    <div class="viz-header">
+                                        <h3>Hub Statistics</h3>
+                                    </div>
+                                    <div class="viz-content" id="hub-stats"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Loading Research Data...</h3>
+            <p>Analyzing publication patterns and trends</p>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/landing-page.js"></script>
+    <script src="research-landscape.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Alliance Research Analytics Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="main-title">Water Alliance Research Analytics Hub</h1>
+                <p class="subtitle">Comprehensive insights into research trends, faculty expertise, and collaboration opportunities</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Stats Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="total-publications">749</div>
+                    <div class="stat-label">Total Publications</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="active-faculty">60</div>
+                    <div class="stat-label">Active Faculty</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="research-areas">58</div>
+                    <div class="stat-label">Research Areas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="time-range">2020-2024</div>
+                    <div class="stat-label">Time Range</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="dashboard-intro">
+                <h2>Explore Research Analytics</h2>
+                <p>Select a dashboard below to dive deep into specific analytical areas</p>
+            </div>
+
+            <!-- Navigation Tile Grid -->
+            <div class="tiles-grid">
+                <!-- Tile 1: Research Landscape -->
+                <div class="tile" data-dashboard="research-landscape">
+                    <div class="tile-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="tile-content">
+                        <h3 class="tile-title">Research Landscape</h3>
+                        <p class="tile-description">Explore research trends, publication patterns, and thematic evolution over time</p>
+                        <div class="tile-metric">58 active research themes</div>
+                    </div>
+                    <div class="tile-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tile 2: Faculty Insights -->
+                <div class="tile" data-dashboard="faculty-insights">
+                    <div class="tile-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="tile-content">
+                        <h3 class="tile-title">Faculty Research Profiles</h3>
+                        <p class="tile-description">Analyze individual faculty research patterns, expertise areas, and publication history</p>
+                        <div class="tile-metric">60 active faculty members</div>
+                    </div>
+                    <div class="tile-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tile 3: Research Themes -->
+                <div class="tile" data-dashboard="research-themes">
+                    <div class="tile-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="tile-content">
+                        <h3 class="tile-title">Research Theme Analysis</h3>
+                        <p class="tile-description">Deep-dive into subcategories, cross-theme relationships, and research gaps</p>
+                        <div class="tile-metric">58 research subcategories</div>
+                    </div>
+                    <div class="tile-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tile 4: Publication Analytics -->
+                <div class="tile" data-dashboard="publication-analytics">
+                    <div class="tile-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="tile-content">
+                        <h3 class="tile-title">Publication & Journal Insights</h3>
+                        <p class="tile-description">Analyze publication venues, impact patterns, and strategic publishing opportunities</p>
+                        <div class="tile-metric">Multiple unique journals</div>
+                    </div>
+                    <div class="tile-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tile 5: Hub Analysis -->
+                <div class="tile" data-dashboard="hub-analysis">
+                    <div class="tile-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="tile-content">
+                        <h3 class="tile-title">Research Hub Comparison</h3>
+                        <p class="tile-description">Compare research hubs, analyze cross-hub collaboration patterns</p>
+                        <div class="tile-metric">4 research hubs</div>
+                    </div>
+                    <div class="tile-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tile 6: Collaboration Tool -->
+                <div class="tile tile-coming-soon" data-dashboard="collaboration-tool">
+                    <div class="tile-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="tile-content">
+                        <h3 class="tile-title">Collaboration Intelligence</h3>
+                        <p class="tile-description">AI-powered tool for team formation and collaboration opportunities (Coming Soon)</p>
+                        <div class="tile-metric">Smart recommendations</div>
+                    </div>
+                    <div class="tile-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="coming-soon-badge">Coming Soon</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Data Summary</h4>
+                    <p>749 publications across 4 research hubs, spanning 2020-2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Last Updated</h4>
+                    <p id="last-updated">July 28, 2025</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Help & Documentation</h4>
+                    <a href="#" class="footer-link">User Guide</a>
+                    <a href="#" class="footer-link">API Documentation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="modal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <h3>Loading Dashboard...</h3>
+            <p>Preparing your analytics workspace</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
